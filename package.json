@@ -1,0 +1,21 @@
+{
+  "name": "course-enrollment-waitlist",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Synchronous in-memory course enrollment and waitlist service",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "test": "jest --runInBand",
+    "check": "npm run build && npm test"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.14",
+    "@types/node": "^22.10.2",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.2.5",
+    "typescript": "^5.7.2"
+  }
+}
