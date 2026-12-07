@@ -23,7 +23,26 @@ jobs:
           cache: npm
 
       - name: Install dependencies
+        id: dependencies
         run: npm ci
 
-      - name: Build and run tests
-        run: npm run check
+      - name: Build TypeScript
+        id: build
+        run: npm run build
+
+      - name: Run Jest scenarios
+        id: jest
+        run: npm test -- --json --outputFile=test-results.json
+        continue-on-error: true
+
+      - name: Publish scenario results
+        if: always()
+        env:
+          INSTALL_OUTCOME: ${{ steps.dependencies.outcome }}
+          BUILD_OUTCOME: ${{ steps.build.outcome }}
+          JEST_OUTCOME: ${{ steps.jest.outcome }}
+        run: node scripts/test-results-summary.cjs
+
+      - name: Fail workflow when build or tests fail
+        if: always() && (steps.dependencies.outcome == 'failure' || steps.build.outcome == 'failure' || steps.jest.outcome == 'failure')
+        run: exit 1

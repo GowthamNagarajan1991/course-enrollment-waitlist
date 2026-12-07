@@ -71,12 +71,16 @@ describe('EnrollmentService', () => {
     expect(s.getCourse('advanced').enrolled).toEqual(['qualified']);
   });
 
-  test('normalizes prerequisite and completion identifiers and rejects null registration input', () => {
+  test('normalizes prerequisite and completion identifiers', () => {
     const s = new EnrollmentService();
     s.addCourse({ id: 'intro', capacity: 1 });
     s.addCourse({ id: 'advanced', capacity: 1, prerequisites: [' intro '] });
     s.addLearner({ id: 'learner', completedCourses: [' intro '] });
     expect(s.enroll('advanced', 'learner').status).toBe('enrolled');
+  });
+
+  test('rejects null registration input', () => {
+    const s = new EnrollmentService();
     expect(() => s.addCourse(null as never)).toThrow(expect.objectContaining({ code: 'INVALID_REQUEST' }));
     expect(() => s.addLearner(null as never)).toThrow(expect.objectContaining({ code: 'INVALID_REQUEST' }));
   });

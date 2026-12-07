@@ -15,6 +15,8 @@ npm run build
 npm test
 ```
 
+GitHub Actions also runs the build and tests on pushes and pull requests, and supports manual runs. Each Actions run adds **Positive scenarios** and **Negative scenarios** tables to the run summary, showing each scenario's test data, expected result, and whether its Jest assertions passed. Open the run and expand the **Summary** section to review the tables.
+
 ## Example
 
 ```ts
